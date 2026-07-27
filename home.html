@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+</head>
+<body>
+    <h1>Password Generator</h1>
+    <hr/>
+    <form method="post">
+        {% csrf_token %}
+        <label for="letters">Number of Letters:</label>
+        <input type="number" name="letters" id="letters"><br>
+
+
+        <label for="integers">Number of Integers:</label>
+        <input type="number" name="integers" id="integers"><br>
+
+        <label for="symbols">Number of Symbols:</label>
+        <input type="number" name="symbols" id="symbols"><br>
+        <button type="submit">Generate</button>
+
+    </form>
+
+
+    {% if password %}
+
+    <h3>Here is your password <span style="color:green;">{{ password }}</span></h3>
+    {% endif %}
+</body>
+</html>
